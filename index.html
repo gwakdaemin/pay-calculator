@@ -94,7 +94,8 @@ function calc(gross){
   const L=.0614;
   const b=tiered(A,[[0,L],[50363,.077],[100728,.105],[115648,.1229],[140430,.147],[190405,.168],[265545,.205]]);
   const T4=Math.max(0,b.R*A-b.K-L*13216-L*(cppBase+eiA));
-  const S=Math.min(T4,Math.max(0,805-.0356*Math.max(0,A-25570)));
+  // BC tax reduction, July–Dec 2026 payroll (T4127 123rd ed.): $805, phased out from $25,570 to nil at $44,952
+  const S=Math.min(T4,Math.max(0,805-805/(44952-25570)*Math.max(0,A-25570)));
   const fedT=r2(fed/P),provT=r2((T4-S)/P),ded=r2(fedT+provT+cpp+ei);
   return{gross:r2(gross),vac,tot,fedT,provT,cpp,ei,ded,net:r2(tot-ded)};
 }
